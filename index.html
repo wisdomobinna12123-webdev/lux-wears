@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxwears — Premium Men's Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* ========== 1. VARIABLES + GLASS ========== */
+:root{
+  --blue:#1e6bff;--blue-dark:#0a3fb8;--blue-light:#5aa0ff;
+  --navy:#050d24;--navy-2:rgba(10,23,54,.65);--navy-3:rgba(18,36,79,.65);
+  --text:#eef3ff;--muted:#9fb3d9;
+  --glass:rgba(255,255,255,.07);
+  --glass-border:rgba(255,255,255,.14);
+  --glass-blur:blur(18px) saturate(1.4);
+  --green:#25d366;--radius:20px;
+  --shadow:0 20px 50px rgba(0,0,0,.35);--shadow-blue:0 15px 40px rgba(30,107,255,.35);
+  --font-head:'Playfair Display',serif;--font-body:'Inter',sans-serif;
+}
+[data-theme="light"]{
+  --navy:#f4f7ff;--navy-2:rgba(255,255,255,.70);--navy-3:rgba(234,242,255,.70);
+  --text:#0a1736;--muted:#5a6b8c;--glass:rgba(255,255,255,.65);--glass-border:rgba(10,23,54,.10);--shadow:0 20px 50px rgba(10,23,54,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--navy);color:var(--text);line-height:1.6;overflow-x:hidden;background-image:radial-gradient(900px 500px at 90% 0%, rgba(30,107,255,.22), transparent 60%),radial-gradient(700px 500px at 0% 100%, rgba(90,160,255,.12), transparent 60%)}
+a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:60px 20px}
+.glass{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border)}
+
+/* ========== 2. BUTTONS GLASSY ========== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:50px;font-weight:600;font-size:14px;transition:.25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;box-shadow:var(--shadow-blue);border:1px solid rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-outline{background:var(--glass);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);color:var(--text)}
+.btn-outline:hover{background:rgba(255,255,255,.15)}
+
+/* ========== 3. HEADER GLASSY ========== */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,13,36,.65);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--glass-border);transition:.3s}
+.header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.30)}
+[data-theme="light"] .header{background:rgba(255,255,255,.65)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font-family:var(--font-head);font-size:28px;font-weight:800}
+.logo span{background:linear-gradient(135deg,var(--blue-light),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-menu{display:flex;gap:32px;list-style:none}
+.nav-link{font-size:14px;font-weight:500;color:var(--muted);position:relative;padding:6px 0}
+.nav-link:hover{color:var(--text)}
+.nav-link::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--blue);transition:.25s}
+.nav-link:hover::after{width:100%}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);position:relative;font-size:16px;transition:.2s}
+.icon-btn:hover{background:var(--blue);color:#fff;transform:translateY(-1px)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--navy)}
+.menu-toggle{display:none;flex-direction:column;gap:5px;padding:8px}
+.menu-toggle span{display:block;width:24px;height:2px;background:var(--text);border-radius:10px}
+
+/* ========== 4. HERO ========== */
+.hero{position:relative;padding:150px 0 70px;overflow:hidden}
+.hero-content{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);color:#cfe0ff;padding:8px 14px;border-radius:50px;font-size:12px;font-weight:600}
+[data-theme="light"] .hero-badge{color:#0a3fb8}
+.hero-title{font-family:var(--font-head);font-size:60px;line-height:1.05;font-weight:800;margin:18px 0 16px}
+.hero-title span{background:linear-gradient(135deg,#7ab1ff,var(--blue),#a5c8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-subtitle{color:var(--muted);font-size:16.5px;max-width:520px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:flex;gap:36px;margin-top:36px;flex-wrap:wrap}
+.stat-number{font-family:var(--font-head);font-size:26px;font-weight:700;display:block}
+.stat-label{font-size:12.5px;color:var(--muted)}
+.hero-img-wrap{position:relative}
+.hero-img{width:100%;height:540px;object-fit:cover;border-radius:28px;border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.hero-float{position:absolute;bottom:20px;left:20px;right:20px;display:flex;gap:12px}
+.hero-float>div{flex:1;background:rgba(5,13,36,.55);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;font-size:13px}
+.hero-float b{display:block;font-size:14px}.hero-float small{color:#cfe0ff}
+
+/* ========== 5. SECTIONS + PRODUCTS GLASSY ========== */
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-family:var(--font-head);font-size:38px}
+.sec-head h2 span{color:var(--blue-light)}
+.sec-head p{color:var(--muted);margin-top:8px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{background:var(--glass);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:20px;padding:24px;text-align:center;cursor:pointer;transition:.25s}
+.cat:hover{background:rgba(30,107,255,.85);color:#fff;transform:translateY(-3px)}
+.cat:hover p{color:#fff}
+.cat i{font-size:30px;color:var(--blue-light)}.cat:hover i{color:#fff}
+.cat h3{font-size:16px;margin:10px 0 4px}.cat p{font-size:13px;color:var(--muted)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product-card{position:relative;background:var(--glass);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;transition:.25s}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-blue);border-color:rgba(90,160,255,.45)}
+.product-image{position:relative;height:260px;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.product-tag{position:absolute;top:12px;left:12px;z-index:5;background:rgba(30,107,255,.90);backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 11px;border-radius:50px;border:1px solid rgba(255,255,255,.30);display:inline-flex;gap:5px;align-items:center}
+.product-tag[data-tag="Bestseller"]{background:rgba(255,159,28,.92);color:#000}
+.product-tag[data-tag="Hot"]{background:rgba(255,46,90,.92)}
+.product-tag[data-tag="Limited"]{background:rgba(124,58,237,.92)}
+.product-tag[data-tag="Premium"]{background:rgba(212,175,106,.95);color:#000}
+.product-tag[data-tag="Sale"]{background:rgba(255,46,90,.92)}
+.product-info{padding:16px;display:flex;flex-direction:column;gap:6px}
+.product-info h3{font-size:16px}.product-info p{font-size:13.5px;color:var(--muted)}
+.product-info .price{font-weight:700;font-size:17px;color:#7ab1ff;margin:6px 0}
+.product-info button{width:100%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;padding:12px;border-radius:12px;font-weight:600;font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25)}
+.product-info button:hover{filter:brightness(1.1)}
+
+/* ========== 6. WHY + CTA ========== */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why>div{background:var(--glass);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);padding:24px;border-radius:20px}
+.why i{font-size:26px;color:var(--blue-light)}
+.why h3{margin:12px 0 6px}.why p{font-size:14px;color:var(--muted)}
+.cta{background:linear-gradient(135deg,rgba(30,107,255,.85),rgba(10,63,184,.85));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:24px;padding:44px 24px;text-align:center;box-shadow:var(--shadow-blue)}
+.cta h2{font-family:var(--font-head);font-size:32px}.cta p{margin:12px 0 22px;opacity:.92}.cta .btn{background:#fff;color:#0a1736!important}
+
+/* ========== 7. CART GLASSY ========== */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.3s;z-index:190}
+.cart-overlay.show{opacity:1;pointer-events:auto}
+.cart-sidebar{position:fixed;top:0;right:0;width:400px;max-width:92vw;height:100dvh;background:rgba(10,23,54,.78);backdrop-filter:blur(22px) saturate(1.5);border-left:1px solid var(--glass-border);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s}
+[data-theme="light"] .cart-sidebar{background:rgba(255,255,255,.82)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--glass-border)}
+.cart-header h3{font-family:var(--font-head);font-size:20px}
+.cart-close{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--glass-border);font-size:16px}
+.cart-items{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.cart-item{display:flex;gap:12px;background:var(--glass);backdrop-filter:var(--glass-blur);padding:12px;border-radius:16px;border:1px solid var(--glass-border);align-items:center}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.cart-item-info{flex:1}.cart-item-info b{font-size:14px;display:block}.cart-item-info small{color:var(--muted)}
+.qty{display:flex;gap:8px;align-items:center;margin-top:6px}.qty button{width:26px;height:26px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);font-weight:700}
+.cart-footer{padding:18px;border-top:1px solid var(--glass-border);display:flex;flex-direction:column;gap:10px}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.btn-checkout{width:100%;background:var(--green);color:#fff;padding:14px;border-radius:14px;font-weight:700;display:flex;gap:8px;justify-content:center;align-items:center}
+.btn-clear{width:100%;border:1px solid var(--glass-border);padding:11px;border-radius:14px;color:var(--muted)}
+
+/* ========== 8. CHAT GLASSY + FAQ ========== */
+.chat-widget{position:fixed;bottom:22px;left:22px;z-index:180;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.chat-toggle{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;padding:13px 18px;border-radius:50px;font-weight:600;box-shadow:var(--shadow-blue);border:1px solid rgba(255,255,255,.25)}
+.chat-box{display:none;width:350px;max-width:88vw;background:rgba(10,23,54,.80);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--glass-border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+[data-theme="light"] .chat-box{background:rgba(255,255,255,.85)}
+.chat-box.open{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.chat-header{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.chat-messages{padding:16px;display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto}
+.message{padding:11px 14px;border-radius:16px;font-size:13.5px;max-width:85%;background:var(--glass);border:1px solid var(--glass-border)}
+.message.assistant{align-self:flex-start}
+.message.user{background:var(--blue);color:#fff;align-self:flex-end}
+.chat-options{padding:0 16px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.chat-options button{font-size:12px;background:var(--glass);border:1px solid var(--glass-border);padding:8px 12px;border-radius:50px;display:flex;gap:6px;align-items:center}
+.chat-options button:hover{background:var(--blue);color:#fff}
+.chat-input{display:flex;gap:8px;padding:0 16px 16px}
+.chat-input input{flex:1;background:var(--glass);border:1px solid var(--glass-border);color:var(--text);padding:11px 14px;border-radius:12px;outline:none;min-width:0}
+.chat-input button{background:var(--blue);color:#fff;width:42px;height:42px;border-radius:12px}
+
+/* ========== 9. FOOTER GLASSY ========== */
+.footer{margin-top:40px;background:rgba(10,23,54,.55);backdrop-filter:blur(20px);border-top:1px solid var(--glass-border);padding:56px 0 0}
+[data-theme="light"] .footer{background:rgba(255,255,255,.65)}
+.footer-content{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px;padding-bottom:40px}
+.footer-brand p{color:var(--muted);font-size:14px;margin:14px 0}
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--glass-border)}
+.footer-social a:hover{background:var(--blue);color:#fff}
+.footer-links h4,.footer-contact h4,.footer-newsletter h4{margin-bottom:14px;font-size:15px}
+.footer-links ul,.footer-contact ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a,.footer-contact li{color:var(--muted);font-size:14px}
+.newsletter-form{display:flex;gap:8px}
+.newsletter-form input{flex:1;background:var(--glass);border:1px solid var(--glass-border);color:var(--text);padding:12px 14px;border-radius:12px;outline:none;min-width:0}
+.newsletter-form button{background:var(--blue);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600}
+.footer-bottom{border-top:1px solid var(--glass-border);padding:20px 0;text-align:center;color:var(--muted);font-size:13px}
+
+/* ========== 10. RESPONSIVE ========== */
+@media(max-width:1024px){.product-grid{grid-template-columns:repeat(3,1fr)}.hero-title{font-size:48px}.hero-img{height:440px}.footer-content{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+  .menu-toggle{display:flex}
+  .nav-menu{display:none;position:absolute;top:72px;left:0;right:0;background:rgba(5,13,36,.92);backdrop-filter:blur(20px);flex-direction:column;padding:12px 0;border-bottom:1px solid var(--glass-border)}
+  [data-theme="light"] .nav-menu{background:rgba(255,255,255,.95)}
+  .nav-menu.active{display:flex}.nav-menu li a{display:block;padding:14px 20px;border-bottom:1px solid var(--glass-border)}
+  .hero{padding:130px 0 60px}.hero-content{grid-template-columns:1fr;text-align:center}.hero-subtitle{margin:0 auto}.hero-cta,.hero-stats{justify-content:center}.hero-img{height:380px}
+  .product-grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr 1fr}.chat-box{width:320px}
+}
+@media(max-width:560px){
+  .logo{font-size:24px}.hero-title{font-size:36px}.hero-stats{gap:20px}.hero-cta{flex-direction:column;align-items:center}.hero-cta .btn{width:100%;max-width:300px}
+  .product-grid,.cats,.why{grid-template-columns:1fr}.sec-head h2{font-size:30px}.footer-content{grid-template-columns:1fr}.newsletter-form{flex-direction:column}.cart-sidebar{width:100%}.chat-widget{left:14px;bottom:14px}.chat-toggle span{display:none}.chat-toggle{padding:13px}.hero-float{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <nav class="nav container">
+    <a href="#" class="logo">Lux<span>wears</span></a>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#bags" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Bags</a></li>
+      <li><a href="#shoes" class="nav-link"><i class="fa-solid fa-shoe-prints"></i> Shoes</a></li>
+      <li><a href="#trousers" class="nav-link"><i class="fa-solid fa-shirt"></i> Trousers</a></li>
+      <li><a href="#watches" class="nav-link"><i class="fa-solid fa-clock"></i> Watches</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Theme"><i class="fa-solid fa-sun"></i></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div>
+      <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Premium Collection 2026</span>
+      <h1 class="hero-title">Elevate Your <span>Style</span> Game</h1>
+      <p class="hero-subtitle">Discover curated pieces for the modern gentleman. From luxury watches to statement bags, we've got your style covered.</p>
+      <div class="hero-cta">
+        <a href="#bags" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Shop Collection</a>
+        <a href="#watches" class="btn btn-outline"><i class="fa-solid fa-eye"></i> View Lookbook</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-number">36+</span><span class="stat-label">Premium Products</span></div>
+        <div><span class="stat-number">5k+</span><span class="stat-label">Happy Clients</span></div>
+        <div><span class="stat-number">4.9 <i class="fa-solid fa-star" style="color:#ff9f1c;font-size:18px"></i></span><span class="stat-label">Customer Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80" alt="Luxwears" class="hero-img">
+      <div class="hero-float">
+        <div><b><i class="fa-solid fa-truck-fast"></i> Same-Day Delivery</b><small>Lagos • Abuja • PH</small></div>
+        <div><b><i class="fa-solid fa-shield-halved"></i> 100% Original</b><small>Verified quality</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="padding-top:20px">
+  <div class="sec-head"><h2>Shop By <span>Category</span></h2><p>Find exactly what you need — fast.</p></div>
+  <div class="cats">
+    <div class="cat" onclick="document.getElementById('bags').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-bag-shopping"></i><h3>Luxury Bags</h3><p>Backpacks • Crossbody</p></div>
+    <div class="cat" onclick="document.getElementById('shoes').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-shoe-prints"></i><h3>Signature Shoes</h3><p>Sneakers • Loafers</p></div>
+    <div class="cat" onclick="document.getElementById('trousers').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-shirt"></i><h3>Baggy Trousers</h3><p>Cargo • Denim</p></div>
+    <div class="cat" onclick="document.getElementById('watches').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-clock"></i><h3>Luxury Watches</h3><p>Chronograph • Classic</p></div>
+  </div>
+</section>
+
+<main class="container">
+  <section id="bags" style="padding:20px 0"><div class="sec-head"><h2>Luxury <span>Bags</span></h2><p>Carry your essentials with sophistication</p></div><div class="product-grid" data-category="bags"></div></section>
+  <section id="shoes" style="padding:40px 0 20px"><div class="sec-head"><h2>Signature <span>Shoes</span></h2><p>Step into excellence</p></div><div class="product-grid" data-category="shoes"></div></section>
+  <section id="trousers" style="padding:40px 0 20px"><div class="sec-head"><h2>Baggy <span>Trousers</span></h2><p>Comfort meets contemporary style</p></div><div class="product-grid" data-category="trousers"></div></section>
+  <section id="watches" style="padding:40px 0 20px"><div class="sec-head"><h2>Luxury <span>Watches</span></h2><p>Timepieces that make a statement</p></div><div class="product-grid" data-category="watches"></div></section>
+</main>
+
+<section class="container">
+  <div class="sec-head"><h2>Why Men <span>Trust Luxwears</span></h2></div>
+  <div class="why">
+    <div><i class="fa-solid fa-circle-check"></i><h3>100% Original</h3><p>Premium quality, verified products. No fake.</p></div>
+    <div><i class="fa-solid fa-truck-fast"></i><h3>Fast Delivery</h3><p>Lagos same-day, nationwide 2-3 days.</p></div>
+    <div><i class="fa-solid fa-headset"></i><h3>Real Support</h3><p>Chat with us anytime on WhatsApp. We reply fast.</p></div>
+  </div>
+</section>
+
+<section class="container"><div class="cta"><h2>Ready To Upgrade Your Style?</h2><p>Shop the new collection today — limited stock.</p><a href="#bags" class="btn"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a></div></section>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand"><a href="#" class="logo">Lux<span>wears</span></a><p>Premium men's boutique for the modern gentleman. Quality meets style.</p><p><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria<br><i class="fa-solid fa-envelope"></i> hello@luxwears.com<br><i class="fa-solid fa-clock"></i> Mon-Sat: 9AM - 7PM</p></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#bags">Bags</a></li><li><a href="#shoes">Shoes</a></li><li><a href="#trousers">Trousers</a></li><li><a href="#watches">Watches</a></li></ul></div>
+    <div class="footer-contact"><h4>Contact</h4><ul><li><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria</li><li><i class="fa-solid fa-envelope"></i> hello@luxwears.com</li><li><i class="fa-solid fa-phone"></i> +234 800 000 0000</li></ul></div>
+    <div class="footer-newsletter"><h4>Stay Updated</h4><p>Subscribe for exclusive offers</p><form class="newsletter-form" onsubmit="event.preventDefault();alert('Thanks for subscribing!')"><input type="email" placeholder="Your email" required><button><i class="fa-solid fa-paper-plane"></i></button></form></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Luxwears. All rights reserved. | Premium Men's Boutique</p></div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h3><button class="cart-close" id="cartClose"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cart-items" id="cartItems"><p style="text-align:center;color:var(--muted);padding:40px 0">Your cart is empty</p></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">₦0</span></div>
+    <button class="btn-checkout" onclick="checkoutCart()"><i class="fa-brands fa-whatsapp"></i> Checkout on WhatsApp</button>
+    <button class="btn-clear" onclick="clearCart()"><i class="fa-solid fa-trash"></i> Clear Cart</button>
+  </div>
+</div>
+
+<!-- CHAT / FAQ - closes on outside click -->
+<div class="chat-widget" id="chatWidget">
+  <button class="chat-toggle" id="chatToggle"><i class="fa-solid fa-message"></i> <span>Need Help?</span></button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header"><h4><i class="fa-solid fa-headset"></i> Customer Care</h4><span style="font-size:11px;background:rgba(255,255,255,.25);padding:4px 9px;border-radius:50px">● Online</span></div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message assistant">👋 Hello! Welcome to Luxwears. How can we help you?</div>
+      <div class="message assistant">Tap a quick question below, or type your own.</div>
+    </div>
+    <div class="chat-options" id="chatOptions">
+      <button onclick="sendQuickMessage('What are your delivery options?')"><i class="fa-solid fa-truck"></i> Delivery Info</button>
+      <button onclick="sendQuickMessage('Do you have size guides?')"><i class="fa-solid fa-ruler"></i> Size Guide</button>
+      <button onclick="sendQuickMessage('How can I make an order?')"><i class="fa-solid fa-bag-shopping"></i> How to Order</button>
+      <button onclick="sendQuickMessage('Do you offer returns?')"><i class="fa-solid fa-rotate-left"></i> Return Policy</button>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendCustomMessage()">
+      <button onclick="sendCustomMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WHATSAPP="2348000000000";
+const products=[
+  {id:1,category:"bags",name:"Luxury Leather Backpack",desc:"Premium leather • Waterproof",price:45000,tag:"Bestseller",icon:"fa-star",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"},
+  {id:2,category:"bags",name:"Crossbody Designer Bag",desc:"Compact • Daily use",price:32000,tag:"New",icon:"fa-bolt",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"},
+  {id:3,category:"bags",name:"Executive Briefcase",desc:"Laptop compartment",price:52000,tag:"Premium",icon:"fa-crown",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"},
+  {id:4,category:"bags",name:"Travel Duffle Bag",desc:"Large • Durable",price:38000,tag:"Hot",icon:"fa-fire",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"},
+  {id:5,category:"shoes",name:"Classic White Sneakers",desc:"Comfort • All-day wear",price:42000,tag:"Bestseller",icon:"fa-star",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"},
+  {id:6,category:"shoes",name:"Luxury Leather Loafers",desc:"Handcrafted • Premium",price:58000,tag:"Premium",icon:"fa-crown",img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80"},
+  {id:7,category:"shoes",name:"Running Sport Sneakers",desc:"Lightweight • Breathable",price:36000,tag:"Sale",icon:"fa-tag",img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80"},
+  {id:8,category:"shoes",name:"High-Top Street Sneakers",desc:"Street style • Bold",price:48000,tag:"New",icon:"fa-bolt",img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80"},
+  {id:9,category:"trousers",name:"Baggy Cargo Trousers",desc:"6 pockets • Relaxed fit",price:28000,tag:"Hot",icon:"fa-fire",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=80"},
+  {id:10,category:"trousers",name:"Wide-Leg Denim Jeans",desc:"Denim • Street fit",price:32000,tag:"Bestseller",icon:"fa-star",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80"},
+  {id:11,category:"trousers",name:"Relaxed Chinos",desc:"Cotton • Smart casual",price:25000,tag:"New",icon:"fa-bolt",img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80"},
+  {id:12,category:"trousers",name:"Baggy Jogger Pants",desc:"Comfort • Everyday",price:22000,tag:"Sale",icon:"fa-tag",img:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600&q=80"},
+  {id:13,category:"watches",name:"Chronograph Luxury Watch",desc:"Steel • Water resistant",price:85000,tag:"Premium",icon:"fa-crown",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80"},
+  {id:14,category:"watches",name:"Classic Gold Watch",desc:"Elegant • Timeless",price:72000,tag:"Bestseller",icon:"fa-star",img:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80"},
+  {id:15,category:"watches",name:"Sport Digital Watch",desc:"Smart • Durable",price:45000,tag:"Hot",icon:"fa-fire",img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=80"},
+  {id:16,category:"watches",name:"Minimalist Leather Watch",desc:"Leather strap • Clean",price:55000,tag:"Limited",icon:"fa-gem",img:"https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&q=80"},
+];
+document.querySelectorAll('.product-grid').forEach(grid=>{
+  const cat=grid.dataset.category;
+  grid.innerHTML=products.filter(p=>p.category===cat).map(p=>`
+    <div class="product-card">
+      <div class="product-image"><img src="${p.img}" alt="${p.name}"><span class="product-tag" data-tag="${p.tag}"><i class="fa-solid ${p.icon}"></i> ${p.tag}</span></div>
+      <div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">₦${p.price.toLocaleString()}</div><button onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    </div>`).join('');
+});
+let cart=[];
+const cartSidebar=document.getElementById('cartSidebar'),cartOverlay=document.getElementById('cartOverlay');
+function openCart(){cartSidebar.classList.add('open');cartOverlay.classList.add('show');document.body.style.overflow='hidden'}
+function closeCart(){cartSidebar.classList.remove('open');cartOverlay.classList.remove('show');document.body.style.overflow=''}
+document.getElementById('cartBtn').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',closeCart);
+cartOverlay.addEventListener('click',closeCart);
+function addToCart(id){const item=products.find(p=>p.id===id);const ex=cart.find(c=>c.id===id);if(ex)ex.qty++;else cart.push({...item,qty:1});renderCart();openCart()}
+function changeQty(id,d){const it=cart.find(c=>c.id===id);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(c=>c.id!==id);renderCart()}
+function renderCart(){
+  const wrap=document.getElementById('cartItems'),foot=document.getElementById('cartFooter');
+  document.getElementById('cartCount').textContent=cart.reduce((a,c)=>a+c.qty,0);
+  if(cart.length===0){wrap.innerHTML='<p style="text-align:center;color:var(--muted);padding:40px 0">Your cart is empty</p>';foot.style.display='none';return}
+  foot.style.display='flex';
+  wrap.innerHTML=cart.map(c=>`<div class="cart-item"><img src="${c.img}"><div class="cart-item-info"><b>${c.name}</b><small>₦${c.price.toLocaleString()} each</small><div class="qty"><button onclick="changeQty(${c.id},-1)">-</button><span>${c.qty}</span><button onclick="changeQty(${c.id},1)">+</button></div></div><b>₦${(c.price*c.qty).toLocaleString()}</b></div>`).join('');
+  document.getElementById('cartTotal').textContent='₦'+cart.reduce((a,c)=>a+c.price*c.qty,0).toLocaleString();
+}
+function clearCart(){cart=[];renderCart()}
+function checkoutCart(){
+  if(!cart.length)return;
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  let msg='Hi Luxwears, I want to order:\n\n';
+  cart.forEach(c=>msg+=`- ${c.name} x${c.qty} = ₦${(c.price*c.qty).toLocaleString()}\n`);
+  msg+=`\nTotal: ₦${total.toLocaleString()}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+// NAV + THEME + SCROLL SHADOW
+const menuToggle=document.getElementById('menuToggle'),navMenu=document.getElementById('navMenu');
+menuToggle.addEventListener('click',()=>navMenu.classList.toggle('active'));
+navMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navMenu.classList.remove('active')));
+const themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',()=>{
+  const html=document.documentElement, isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  themeToggle.innerHTML=isDark?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
+});
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>20)});
+
+// CHAT / FAQ - CLOSE ON OUTSIDE CLICK (THE FIX)
+const chatWidget=document.getElementById('chatWidget'),chatToggle=document.getElementById('chatToggle'),chatBox=document.getElementById('chatBox');
+function openChat(){chatBox.classList.add('open')}
+function closeChat(){chatBox.classList.remove('open')}
+chatToggle.addEventListener('click',(e)=>{e.stopPropagation();chatBox.classList.toggle('open')});
+chatBox.addEventListener('click',(e)=>e.stopPropagation());
+// Click anywhere else on window closes FAQ
+document.addEventListener('click',(e)=>{
+  if(chatBox.classList.contains('open') && !chatWidget.contains(e.target)){
+    closeChat();
+  }
+});
+// ESC also closes
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){closeChat();closeCart()}});
+function sendQuickMessage(text){
+  const box=document.getElementById('chatMessages');
+  box.innerHTML+=`<div class="message user">${text}</div>`;
+  setTimeout(()=>{
+    let reply='Thanks! Our team will help you on WhatsApp. For fast reply, checkout your cart on WhatsApp.';
+    if(text.includes('Delivery')) reply='🚚 Lagos same-day, nationwide 2-3 days. Free delivery on orders above ₦80,000.';
+    if(text.includes('Size')) reply='📏 Shoes: UK 40-46, Trousers: 30-40. Tell us your size, we help you.';
+    if(text.includes('order')) reply='🛍️ Add to cart → Checkout on WhatsApp → We confirm payment & delivery.';
+    if(text.includes('returns')) reply='↩️ 7-day return for unworn items. Keep tags on.';
+    box.innerHTML+=`<div class="message assistant">${reply}</div>`;box.scrollTop=box.scrollHeight;
+  },500);
+  box.scrollTop=box.scrollHeight;
+}
+function sendCustomMessage(){
+  const input=document.getElementById('chatInput');
+  const val=input.value.trim(); if(!val) return;
+  const box=document.getElementById('chatMessages');
+  box.innerHTML+=`<div class="message user">${val}</div>`; input.value='';
+  setTimeout(()=>{box.innerHTML+=`<div class="message assistant">Thanks! For fast reply, send this on WhatsApp — we respond within minutes. 💬</div>`;box.scrollTop=box.scrollHeight},500);
+}
+</script>
+</body>
+</html>
